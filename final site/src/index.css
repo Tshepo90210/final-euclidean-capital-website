@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/CormorantGaramond-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Jost-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Jost-500.woff2") format("woff2");
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-navy: #12182b;
+  --color-surface: #222c41;
+  --color-azure: #476b87;
+  --color-accent: #749dcb;
+  --color-muted: #aebdcd;
+}
+
+:root {
+  color-scheme: dark;
+  --ec-navy: #12182b;
+  --ec-surface: #222c41;
+  --ec-azure: #476b87;
+  --ec-accent: #749dcb;
+  --ec-muted: #aebdcd;
+  --ec-line: rgba(255, 255, 255, 0.22);
+  --ec-line-strong: rgba(255, 255, 255, 0.42);
+}
+
+html {
+  background-color: #12182b;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background-color: #12182b;
+  color: #ffffff;
+  font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Continuous atmospheric vertical ground matching brand.css & Figma frames */
+.ec-page-ground {
+  background: linear-gradient(
+    180deg,
+    #12182b 0%,
+    #172034 10%,
+    #26364f 22%,
+    #3e5679 34%,
+    #56769e 44%,
+    #3b5478 54%,
+    #22304a 66%,
+    #161f33 82%,
+    #12182b 100%
+  );
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Animated arrow stem micro-interaction */
+.ec-arrow-btn .ec-arrow-stem {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: left center;
+}
+.ec-arrow-btn .ec-arrow-head {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ec-arrow-btn:hover .ec-arrow-stem {
+  transform: scaleX(1.25);
+}
+.ec-arrow-btn:hover .ec-arrow-head {
+  transform: translateX(2.5px);
+}
+
+/* Word highlight accent on hero "alpha" and analytical convergence */
+.ec-alpha-word {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+.ec-alpha-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 1.5px;
+  background: linear-gradient(90deg, #749dcb, rgba(255, 255, 255, 0.85));
+}
